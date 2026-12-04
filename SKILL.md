@@ -46,12 +46,13 @@ The zip holds measurements, commit and pull-request metadata, and file paths. It
    bash ~/.claude/skills/lh2-profiler/scripts/token.sh open github
    ```
 
-   It opens two things: the host's "new key" page in the browser (GitHub and GitLab arrive with the name and the right permissions already ticked), and the key file in a text editor. Tell the user, in plain words:
-   - log in if GitHub asks;
-   - scroll down and click **Generate token** (GitLab: **Create token**);
-   - copy the key;
-   - paste it after `github=` in the file that opened, then save and close the file;
-   - make the key from an account that belongs to the company's organisation, or the organisation won't be visible.
+   It opens two things: the host's "new key" page in the browser (GitHub and GitLab arrive with the name and the right permissions already ticked), and the key file in a text editor. Walk the user through it one step at a time, in plain words:
+   1. Log in to GitHub, with an account that belongs to the company's organisation (otherwise the organisation won't be visible).
+   2. If GitHub emails a code, open that email and type the code on the page.
+   3. Review the page: the note says *LH2 profiler*, and **repo** and **read:org** are ticked. Leave them. Choose how long the key lasts, e.g. 30 days.
+   4. Scroll to the bottom and click **Generate token** (GitLab: **Create token**).
+   5. Copy the key. It starts with `ghp_`, and GitHub shows it only once.
+   6. Paste it right after `github=` in the file that opened, then save and close the file, and say *done*.
 
    On Bitbucket the page can't be pre-filled. Tell them to choose **Create API token with scopes → Bitbucket**, tick `read:repository:bitbucket` and `read:pullrequest:bitbucket`, and also put their Atlassian email after `bitbucket_email=`.
 
